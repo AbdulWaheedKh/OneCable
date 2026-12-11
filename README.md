@@ -1,27 +1,53 @@
-# OneCable
+# OneCable Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 11.0.6.
+An Angular web client for the OneCable cable-service management application. It provides the browser-based interface that works with the separately maintained OneCable backend.
 
-## Development server
+## Technology
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+- Angular 11
+- TypeScript 4
+- RxJS 6
+- Angular Material 11
+- Bootstrap 4
 
-## Code scaffolding
+## Development
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Install a compatible Node.js/npm version, then run:
 
-## Build
+```bash
+npm install
+ng serve
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+Open [http://localhost:4200](http://localhost:4200). The development server reloads the application when source files change.
 
-## Running unit tests
+Build the application:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+ng build
+```
 
-## Running end-to-end tests
+Run unit tests, if configured:
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+```bash
+ng test
+```
 
-## Further help
+## Backend configuration
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The inspected source points to a local backend URL under `http://localhost:8081/oneCable/`. Move this value into Angular environment configuration so development, staging, and production builds can use different API endpoints.
+
+## Security and maintenance
+
+- A browser-delivered API-key-like value was found in the source review. Treat it as exposed: revoke/rotate it and remove it from the client and Git history. Anything shipped to a browser is public.
+- Configure CORS on the backend. Setting CORS response headers on outgoing frontend requests does not configure server-side CORS.
+- Upgrade Angular and dependencies from the legacy Angular 11 baseline.
+- Keep authentication tokens and user data handling aligned with the backend security model.
+
+## Related project
+
+Backend: [waheedproject](https://github.com/AbdulWaheedKh/waheedproject).
+
+## Status
+
+Legacy frontend project. Verify the current API contract and complete the security/dependency upgrades before production deployment.
